@@ -1,0 +1,53 @@
+:root { --ink:#0b202b; --sea:#00665c; --paper:#f6f8f5; --accent:#dbf768; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,sans-serif; background:var(--paper); color:var(--ink); line-height:1.75; }
+a { color:inherit; }
+:focus-visible { outline:3px solid #b64b16; outline-offset:4px; }
+h1,h2,h3,p,figure { margin:0; }
+.container { width:min(1120px, calc(100% - 3rem)); margin-inline:auto; }
+.skip-link { position:fixed; z-index:20; left:1rem; top:1rem; background:white; padding:1rem; transform:translateY(-200%); }
+.skip-link:focus { transform:none; }
+.club-header { padding:.9rem max(1.5rem,calc((100% - 1120px)/2)); display:flex; gap:.5rem 2rem; justify-content:space-between; align-items:center; background:#081721; color:#fff; flex-wrap:wrap; }
+.wordmark { display:inline-flex; align-items:center; gap:.7rem; text-decoration:none; font-weight:900; line-height:1.25; }
+.wordmark > span:first-child { color:var(--accent); font:italic 900 1.7rem Arial,sans-serif; letter-spacing:-.14em; padding-right:.15em; }
+.wordmark small { display:block; margin-top:.2rem; color:#c3d4d7; font-size:.62rem; letter-spacing:.07em; }
+.club-header nav,.club-footer nav { display:flex; align-items:center; flex-wrap:wrap; gap:.15rem 1.2rem; }
+.club-header nav a,.club-footer nav a { display:inline-flex; align-items:center; min-height:44px; font-weight:700; text-decoration:none; font-size:.9rem; }
+.club-header nav a:hover,.club-footer nav a:hover { text-decoration:underline; }
+.nav-recruit { color:var(--accent); }
+.club-hero { min-height:clamp(430px,65svh,680px); position:relative; isolation:isolate; display:grid; align-items:center; background:#0a1b25; color:white; padding:4rem 0; }
+.club-hero img { z-index:-2; object-fit:cover; object-position:67% center; }
+.club-hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#06141ef2 5%,#06141e99 53%,#06141e22),linear-gradient(0deg,#06141edd,transparent 40%); }
+.eyebrow { font:800 .78rem/1.4 Arial,sans-serif; letter-spacing:.15em; color:var(--sea); margin-bottom:1rem; }
+.club-hero .eyebrow,.news .eyebrow,.recruit-card .eyebrow { color:var(--accent); }
+.club-hero h1,.blog-page h1 { font-size:clamp(2.1rem,8vw,6.2rem); line-height:1.13; letter-spacing:-.06em; font-weight:900; overflow-wrap:anywhere; }
+.hero-lead { margin-top:1rem; font-size:clamp(1.05rem,2.6vw,1.55rem); font-weight:700; }
+.actions { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem; margin-top:1.55rem; }
+.action { display:inline-flex; align-items:center; min-height:48px; padding:.63rem 1.1rem; font-weight:800; text-decoration:none; border:1px solid transparent; }
+.action.primary { background:var(--accent); color:#142006; }
+.action.secondary { border-color:currentColor; }
+.action.dark { background:var(--ink); color:white; }
+.action:hover { text-decoration:underline; }
+.photo-note { position:absolute; bottom:1rem; right:1.5rem; padding:.12rem .4rem; background:#081721; color:white; }
+.club-section,.blog-page { padding-block:clamp(3.5rem,9vw,7rem); }
+.columns { display:grid; gap:2rem; align-items:center; }
+.club-section h2,.recruit-card h2 { font-size:clamp(1.9rem,5vw,4rem); line-height:1.25; letter-spacing:-.055em; font-weight:900; margin-bottom:1.1rem; }
+.text-link { display:inline-flex; min-height:44px; align-items:center; text-underline-offset:.25em; margin-top:.35rem; font-weight:800; }
+.club-photo img { display:block; width:100%; height:clamp(240px,32vw,360px); object-fit:cover; object-position:center; }
+.club-photo figcaption { color:#435b63; font-size:.85rem; text-align:right; }
+.news { background:#0d2631; color:white; }
+.post-list { padding:0; list-style:none; margin:1.5rem 0; border-bottom:1px solid #82969e; }
+.post-list a { display:grid; gap:.3rem 1rem; padding:1rem 0; border-top:1px solid #82969e; text-decoration:none; }
+.post-list a:hover strong { text-decoration:underline; }
+.post-list time { font-variant-numeric:tabular-nums; }
+.recruit-card { background:linear-gradient(90deg,#0b1c25f0,#0b1c2590),url('/images/water.jpg') center/cover; color:#fff; padding-block:3rem; }
+.club-footer { background:#081721; color:white; padding:1.5rem 0; }
+.club-footer .container { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem 1.5rem; }
+.blog-page { min-height:65vh; }
+.blog-page h1 { font-size:clamp(2.2rem,6vw,4rem); margin-bottom:1rem; }
+.blog-page article { max-width:760px; overflow-wrap:anywhere; }
+.blog-page article header { margin:1.5rem 0; padding-bottom:1.5rem; border-bottom:1px solid #acb8b8; }
+.article-body { white-space:pre-wrap; }
+.empty { margin-top:1.5rem; padding:1.2rem; border-left:3px solid var(--sea); background:#e8f0ec; }
+@media(min-width:761px) { .columns { grid-template-columns:1fr 1fr; gap:4rem; } .alumni .actions { justify-self:end; } .post-list a { grid-template-columns:8rem 1fr; } .post-list span { grid-column:2; } }
+@media(prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
