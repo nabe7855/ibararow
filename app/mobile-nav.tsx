@@ -12,6 +12,7 @@ export default function MobileNav({ recruit = false }: { recruit?: boolean }) {
       ) : (
         <>
           <Link href="/#about">部について</Link>
+          <Link href="/members">部員紹介</Link>
           <Link href="/blog">ブログ</Link>
           <Link href="/#alumni">OB・OG</Link>
         </>

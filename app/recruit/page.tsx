@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { club } from "../../lib/club";
 import StoryMotion from "../story-motion";
+import OpeningTitle from "../opening-title";
 import MobileNav from "../mobile-nav";
 import "./recruit.css";
 
@@ -34,7 +35,7 @@ export default function RecruitPage() {
 <main id="recruit-main" className="snap-story" tabIndex={-1}>
 <section id="home" className="hero cinematic-hero" aria-labelledby="hero-title">
   <img className="heroImage" src="/images/hero.jpg" alt="" fetchPriority="high" />
-  <div className="film-opening" aria-hidden="true"><span>迷いも、<br />連れていこう。</span></div>
+  <OpeningTitle />
   <div className="heroInner film-content">
     <p className="tag" data-hero-line="label">茨城大学ボート部 新歓</p>
     <h1 id="hero-title"><span data-hero-line="title">人生で一番熱い日は、</span><span data-hero-line="second">まだ来ていない。</span></h1>
@@ -54,7 +55,7 @@ export default function RecruitPage() {
 </section>
 <section id="team" className="team" aria-labelledby="team-title">
   <figure className="teamPhoto" data-story-reveal="image"><img src="/images/team.jpg" alt="仲間と艇を運ぶ姿の生成イメージ" loading="lazy" /><figcaption className="credit">生成イメージ・仮素材</figcaption></figure>
-  <div className="block"><div className="wrap split" data-story-reveal=""><div><p className="tag">03 / TEAM</p><h2 id="team-title">一人では、<br />辿り着けない場所へ。</h2></div><p className="copy">同じ艇に乗り、呼吸を合わせる。<br />うまくいかない日も、手応えをつかんだ日も、<br />一緒に漕いだ仲間が覚えている。</p></div></div>
+  <div className="block"><div className="wrap split" data-story-reveal=""><div><p className="tag">03 / TEAM</p><h2 id="team-title">一人では、<br />辿り着けない場所へ。</h2></div><div className="copy"><p>同じ艇に乗り、呼吸を合わせる。<br />うまくいかない日も、手応えをつかんだ日も、<br />一緒に漕いだ仲間が覚えている。</p><Link className="text-link" href="/members">部員紹介を見る</Link></div></div></div>
 </section>
 <section id="growth" className="block light">
   <div className="wrap split" data-story-reveal=""><div><p className="tag">04 / GROWTH</p><h2>まだ、自分の全力を知らない。</h2></div>

@@ -71,10 +71,12 @@
     text-align: center;
     text-decoration: none;
   }
+  .club-footer > .mobile-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .mobile-nav .mobile-nav-action { background: var(--club-red); color: #fff; }
   .recruit .dock { display: none; }
 
   .club-header + .blog-page { padding-top: calc(var(--mobile-header-height) + 2rem); }
+  .club-header + .members-page { padding-top: var(--mobile-header-height); }
   .club-footer,
   .recruit .snap-story + .footer { padding-bottom: calc(var(--mobile-nav-height) + 1.5rem); }
   .snap-story :is(a, summary) { scroll-margin-block: calc(var(--mobile-header-height) + .5rem) calc(var(--mobile-nav-height) + .5rem); }
