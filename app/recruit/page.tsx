@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { club } from "../../lib/club";
 import StoryMotion from "../story-motion";
-import OpeningTitle from "../opening-title";
+import HeroCopy from "../hero-copy";
 import MobileNav from "../mobile-nav";
 import "./recruit.css";
 
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "新歓・体験入部",
   description: "未経験から、日本一へ。茨城大学漕艇部の新歓・体験入部案内。",
   openGraph: {
-    title: "人生で一番熱い日は、まだ来ていない。",
+    title: "君はまだ、自分の全力を知らない。",
     description: "茨城大学漕艇部の新歓・体験入部案内。",
     images: ["/images/social.jpg"],
   },
@@ -35,14 +35,10 @@ export default function RecruitPage() {
 <div className="site-scrollport">
 <main id="recruit-main" className="snap-story" tabIndex={-1}>
 <section id="home" className="hero cinematic-hero" aria-labelledby="hero-title">
-  <img className="heroImage" src="/images/hero.jpg" alt="" fetchPriority="high" />
-  <OpeningTitle />
+  <img className="heroImage film-photo" src="/images/hero.jpg" alt="" fetchPriority="high" />
   <div className="heroInner film-content">
-    <p className="tag" data-hero-line="label">茨城大学ボート部 新歓</p>
-    <h1 id="hero-title"><span data-hero-line="title">人生で一番熱い日は、</span><span data-hero-line="second">まだ来ていない。</span></h1>
-    <p className="heroCopy" data-hero-line="lead">まだ出会っていない仲間がいる。<br />まだ知らない自分がいる。<br />まだ見たことのない景色がある。</p>
-    <p className="heroPromise" data-hero-line="lead">未経験から、日本一へ。<br />人生を変える4年間を、ここから。</p>
-    <a className="button" data-hero-line="action" href="#trial">まずは体験してみる</a>
+    <HeroCopy />
+    <div className="film-actions"><a className="button" href="#trial">まずは体験してみる</a></div>
   </div>
   <span className="credit">生成イメージ・仮素材</span>
 </section>
