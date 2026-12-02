@@ -33,7 +33,7 @@ export default function RecruitPage() {
 <main id="recruit-main" className="snap-story" tabIndex={-1}>
 <section id="home" className="hero cinematic-hero" aria-labelledby="hero-title">
   <img className="heroImage" src="/images/hero.jpg" alt="" fetchPriority="high" />
-  <div className="film-opening" aria-hidden="true"><span>本気の自分に、<br />まだ会っていない。</span></div>
+  <div className="film-opening" aria-hidden="true"><span>行こう。<br />心が燃えるほうへ。</span></div>
   <div className="heroInner film-content">
     <p className="tag" data-hero-line="label">茨城大学ボート部 新歓</p>
     <h1 id="hero-title"><span data-hero-line="title">人生で一番熱い日は、</span><span data-hero-line="second">まだ来ていない。</span></h1>

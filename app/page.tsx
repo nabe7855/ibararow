@@ -11,7 +11,7 @@ export default async function Home() {
   const posts = await readPosts(3);
   return <><ClubHeader /><main id="content" className="snap-story club-story" tabIndex={-1}>
     <section className="club-hero cinematic-hero">
-      <div className="film-opening" aria-hidden="true"><span>本気の自分に、<br />まだ会っていない。</span></div>
+      <div className="film-opening" aria-hidden="true"><span>行こう。<br />心が燃えるほうへ。</span></div>
       <Image src="/images/hero.jpg" fill preload sizes="100vw" alt="" />
       <div className="container film-content"><p className="eyebrow" data-hero-line="label">IBARAKI UNIVERSITY ROWING CLUB</p><h1 data-hero-line="title">茨城大学漕艇部</h1><p className="hero-lead" data-hero-line="lead">那珂川から、次の一漕ぎへ。</p><div className="actions" data-hero-line="action"><Link className="action primary" href="/blog">活動ブログ</Link><a className="action secondary" href="#alumni">OB・OGの皆さまへ</a></div></div>
       <small className="photo-note">生成イメージ</small>
