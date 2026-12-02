@@ -1,0 +1,92 @@
+.cinematic-hero { overflow: clip; }
+.cinematic-hero .film-content { position: relative; z-index: 1; }
+.cinematic-hero :is(.photo-note, .credit) { z-index: 1; }
+.recruit .mark { background:var(--club-stripe); background-clip:text; -webkit-text-fill-color:transparent; }
+.cinematic-hero .film-opening {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.story-progress { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cinematic-hero .film-opening {
+    display: grid;
+    place-items: center;
+    z-index: 2;
+    padding: 1.5rem;
+    text-align: center;
+    color: #fff;
+    font-size: clamp(1.75rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -.045em;
+    background: linear-gradient(105deg, #06121c 8%, #0d2531 85%);
+    animation: film-wipe 1.5s cubic-bezier(.72, 0, .24, 1) both;
+  }
+  .cinematic-hero .film-opening::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 9px;
+    background: var(--club-stripe);
+  }
+
+  .cinematic-hero img { animation: film-image 2s cubic-bezier(.16, 1, .3, 1) both; }
+
+  .cinematic-hero [data-hero-line] {
+    animation: film-text .75s cubic-bezier(.16, 1, .3, 1) both;
+    animation-delay: var(--film-delay, .18s);
+  }
+  .cinematic-hero [data-hero-line="title"] { --film-delay: .28s; }
+  .cinematic-hero [data-hero-line="second"] { --film-delay: .38s; }
+  .cinematic-hero [data-hero-line="lead"] { --film-delay: .44s; }
+  .cinematic-hero [data-hero-line="action"] { --film-delay: .54s; }
+  .cinematic-hero:focus-within .film-opening { display: none; }
+  .cinematic-hero:focus-within [data-hero-line] { animation: none; }
+
+  .story-arrived { animation: story-enter .76s cubic-bezier(.16, 1, .3, 1) both; }
+  .story-arrived[data-story-reveal="image"] { animation-name: story-image; }
+  .story-arrived:focus-within { animation: none; }
+
+  @supports (animation-timeline: scroll(root block)) {
+    .story-progress {
+      display: block;
+      pointer-events: none;
+      position: fixed;
+      z-index: 10;
+      inset: 0 0 auto;
+      height: 3px;
+      transform-origin: left center;
+      background: var(--club-stripe);
+      animation: story-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes film-wipe {
+  0%, 57% { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-102%); }
+}
+@keyframes film-image {
+  from { transform: scale(1.095); filter: brightness(.72); }
+  to { transform: scale(1); filter: brightness(1); }
+}
+@keyframes film-text {
+  from { opacity: .25; translate: 0 .5em; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes story-enter {
+  from { opacity: .6; translate: 0 1.15rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes story-image {
+  from { opacity: .72; clip-path: inset(0 0 10% 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+@keyframes story-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

@@ -1,6 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import "./story-motion.css";
+import "./mobile-story.css";
+
+export const viewport: Viewport = { viewportFit: "cover" };
 
 const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
 const host = process.env.SITE_URL || (vercelHost ? `https://${vercelHost}` : "http://localhost:3000");

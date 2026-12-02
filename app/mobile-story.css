@@ -1,0 +1,44 @@
+@media (max-width: 759px) {
+  html:has(.snap-story) { scroll-snap-type: y mandatory; }
+
+  .snap-story > section {
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    scroll-margin-block-start: 0;
+  }
+  .snap-story + .club-footer,
+  .snap-story + .footer { scroll-snap-align: end; }
+
+  .club-header:has(+ .club-story),
+  .recruit .top:has(+ .snap-story) {
+    position: absolute;
+    z-index: 4;
+    inset: 0 0 auto;
+    padding-top: calc(.9rem + env(safe-area-inset-top));
+  }
+
+  .club-story > .club-hero { padding-top: calc(8rem + env(safe-area-inset-top)); }
+  .club-story > :is(.club-section, .recruit-card) { display: grid; align-items: center; }
+  .club-story > .club-section.container { width: 100%; padding-inline: 1.5rem; }
+  .club-story > #alumni { background: #f4e9eb; }
+
+  .recruit .snap-story > section {
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  }
+  .recruit .snap-story > .hero .heroInner {
+    padding-top: calc(6rem + env(safe-area-inset-top));
+    padding-bottom: 2.6rem;
+  }
+  .recruit .snap-story > .block { display: grid; align-items: center; }
+  .recruit .snap-story > .team { display: flex; flex-direction: column; justify-content: center; }
+  .recruit .snap-story > .team .block { padding-bottom: 0; }
+  .recruit .snap-story > .team .teamPhoto img { height: clamp(190px, 35dvh, 310px); }
+  .recruit .snap-story > #trial { scroll-margin-top: 0; }
+  .recruit .snap-story > .hero > .credit { bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 759px) and (prefers-reduced-motion: reduce) {
+  html:has(.snap-story) { scroll-snap-type: y proximity; }
+}
