@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ClubHeader, ClubFooter } from "./club-shell";
+import { ClubShell } from "./club-shell";
 import { club } from "../lib/club";
 import { readPosts } from "../lib/posts";
 import StoryMotion from "./story-motion";
@@ -10,7 +10,7 @@ export const revalidate = 60;
 
 export default async function Home() {
   const posts = await readPosts(3);
-  return <><ClubHeader /><main id="content" className="snap-story club-story" tabIndex={-1}>
+  return <ClubShell><main id="content" className="snap-story club-story" tabIndex={-1}>
     <section className="club-hero cinematic-hero">
       <OpeningTitle />
       <Image src="/images/hero.jpg" fill preload sizes="100vw" alt="" />
@@ -24,5 +24,5 @@ export default async function Home() {
     <section className="club-section container" id="alumni"><div className="columns alumni" data-story-reveal=""><div><p className="eyebrow">ALUMNI</p><h2>OB・OGの皆さまへ</h2><p>現役部員の活動はブログでお届けします。近況のご連絡、艇庫の訪問、活動へのご支援については、部の窓口までご連絡ください。</p></div><div className="actions"><a className="action dark" href={club.email}>部にメールで連絡</a><a className="text-link" href={club.instagram}>公式Instagram</a></div></div></section>
     <section className="recruit-card"><div className="container" data-story-reveal=""><p className="eyebrow">FOR NEW STUDENTS</p><h2>新入生の皆さんへ</h2><Link className="action primary" href="/recruit">新歓サイトへ</Link></div></section>
   <StoryMotion />
-  </main><ClubFooter /></>;
+  </main></ClubShell>;
 }

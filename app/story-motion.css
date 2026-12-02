@@ -18,14 +18,14 @@
     padding: 1.5rem;
     color: #fff;
     background: radial-gradient(ellipse at 61% 35%, #112632, #070e16 76%);
-    animation: film-dissolve .64s ease-in-out 1.30s both;
+    animation: film-dissolve .64s ease-in-out var(--opening-release) both;
   }
   .film-opening-title {
-    font-size: clamp(2rem, 7.25vw, 6.5rem);
+    font-size: clamp(1.25rem, 6.5vw, 5.4rem);
     font-weight: 900;
     line-height: 1.12;
     letter-spacing: -.065em;
-    animation: film-title-out .38s ease-in 1.25s both;
+    animation: film-title-out .38s ease-in calc(var(--opening-release) - .05s) both;
   }
   .film-opening-title::after {
     content: "";
@@ -50,16 +50,17 @@
   }
   .film-opening-line + .film-opening-line > span { animation-delay: .25s; }
 
-  .cinematic-hero img { animation: film-image 1.35s cubic-bezier(.16, 1, .3, 1) 1.28s both; }
+  .cinematic-hero { --opening-release: 1.85s; }
+  .cinematic-hero img { animation: film-image 1.35s cubic-bezier(.16, 1, .3, 1) var(--opening-release) both; }
 
   .cinematic-hero [data-hero-line] {
     animation: film-text .75s cubic-bezier(.16, 1, .3, 1) both;
-    animation-delay: var(--film-delay, 1.30s);
+    animation-delay: calc(var(--opening-release) + var(--film-delay, 0s));
   }
-  .cinematic-hero [data-hero-line="title"] { --film-delay: 1.39s; }
-  .cinematic-hero [data-hero-line="second"] { --film-delay: 1.47s; }
-  .cinematic-hero [data-hero-line="lead"] { --film-delay: 1.53s; }
-  .cinematic-hero [data-hero-line="action"] { --film-delay: 1.59s; }
+  .cinematic-hero [data-hero-line="title"] { --film-delay: .09s; }
+  .cinematic-hero [data-hero-line="second"] { --film-delay: .17s; }
+  .cinematic-hero [data-hero-line="lead"] { --film-delay: .23s; }
+  .cinematic-hero [data-hero-line="action"] { --film-delay: .29s; }
   .cinematic-hero:focus-within .film-opening {
     opacity: 0 !important;
     visibility: hidden !important;

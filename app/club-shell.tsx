@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { club } from "../lib/club";
 import MobileNav from "./mobile-nav";
 
@@ -9,6 +10,15 @@ export function ClubHeader() {
     <Link href="/recruit" className="mobile-header-action">新歓サイト</Link>
   </header></>;
 }
-export function ClubFooter() {
-  return <footer className="club-footer"><div className="container"><strong>茨城大学漕艇部</strong><nav aria-label="SNSと連絡先"><a href={club.instagram}>Instagram</a><a href={club.x}>X</a><a href={club.email}>メール</a></nav></div><MobileNav /></footer>;
+export function ClubShell({ children }: { children: ReactNode }) {
+  return (
+    <div className="site-frame">
+      <ClubHeader />
+      <div className="site-scrollport">
+        {children}
+        <footer className="club-footer"><div className="container"><strong>茨城大学漕艇部</strong><nav aria-label="SNSと連絡先"><a href={club.instagram}>Instagram</a><a href={club.x}>X</a><a href={club.email}>メール</a></nav></div></footer>
+      </div>
+      <MobileNav />
+    </div>
+  );
 }

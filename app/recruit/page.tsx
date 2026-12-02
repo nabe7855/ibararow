@@ -24,7 +24,7 @@ export default function RecruitPage() {
   const trialStatus = schedule || meetingPlace || application
     ? [schedule || "日程確認中", meetingPlace || "集合場所確認中", application ? "" : "申込先確認中"].filter(Boolean).join(" / ")
     : "日程・集合場所・申込先は確認中です。";
-  return <div className="recruit">
+  return <div className="recruit site-frame">
 
 <a className="skip" href="#recruit-main">本文へ移動</a>
 <header className="top">
@@ -32,6 +32,7 @@ export default function RecruitPage() {
   <nav aria-label="サイト内ナビゲーション"><a href="#team">部の紹介</a><a href="#rowing">競技について</a><a href="#faq">よくある質問</a></nav>
   <Link className="button topButton" href="/">総合サイト</Link>
 </header>
+<div className="site-scrollport">
 <main id="recruit-main" className="snap-story" tabIndex={-1}>
 <section id="home" className="hero cinematic-hero" aria-labelledby="hero-title">
   <img className="heroImage" src="/images/hero.jpg" alt="" fetchPriority="high" />
@@ -100,8 +101,9 @@ export default function RecruitPage() {
   <div className="wrap footerInner"><div className="brand"><span className="mark" aria-hidden="true">///</span><span>茨城大学ボート部<small>IBARAKI UNIVERSITY ROWING</small></span></div>
   <div className="social" aria-label="公式SNS"><span>公式SNS</span><a href={club.instagram}>Instagram</a><a href={club.x}>X</a></div>
   <a href="#home">ページ上部へ</a></div>
-  <MobileNav recruit />
 </footer>
+</div>
+<MobileNav recruit />
 <aside className="dock" aria-label="体験入部へのショートカット"><a className="button" href="#trial">まずは体験してみる</a></aside>
   </div>;
 }

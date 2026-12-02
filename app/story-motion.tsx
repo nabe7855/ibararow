@@ -20,9 +20,13 @@ export default function StoryMotion() {
       }
     }, { rootMargin: "0px 0px -12% 0px" });
 
+    const visibleBottom = Math.min(
+      main.closest(".site-scrollport")?.getBoundingClientRect().bottom ?? window.innerHeight,
+      window.innerHeight,
+    );
     for (const element of main.querySelectorAll("[data-story-reveal]")) {
       // Leave content already on screen steady, including after anchor navigation.
-      if (element.getBoundingClientRect().top < window.innerHeight * .88) continue;
+      if (element.getBoundingClientRect().top < visibleBottom * .88) continue;
       observer.observe(element);
     }
     return () => observer.disconnect();

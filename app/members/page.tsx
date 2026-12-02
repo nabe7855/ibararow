@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ClubHeader, ClubFooter } from "../club-shell";
+import { ClubShell } from "../club-shell";
 import { rosterSource } from "../../lib/members";
 import MemberRoster from "./roster";
 import "./members.css";
@@ -11,8 +11,7 @@ export const metadata: Metadata = {
 
 export default function MembersPage() {
   return (
-    <>
-      <ClubHeader />
+    <ClubShell>
       <main id="content" className="members-page" tabIndex={-1}>
         <header className="members-hero">
           <div className="container">
@@ -28,7 +27,6 @@ export default function MembersPage() {
           </p>
         </div>
       </main>
-      <ClubFooter />
-    </>
+    </ClubShell>
   );
 }
