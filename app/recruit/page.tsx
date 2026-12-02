@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { club } from "../../lib/club";
 import StoryMotion from "../story-motion";
+import MobileNav from "../mobile-nav";
 import "./recruit.css";
 
 export const metadata: Metadata = {
@@ -98,6 +99,7 @@ export default function RecruitPage() {
   <div className="wrap footerInner"><div className="brand"><span className="mark" aria-hidden="true">///</span><span>茨城大学ボート部<small>IBARAKI UNIVERSITY ROWING</small></span></div>
   <div className="social" aria-label="公式SNS"><span>公式SNS</span><a href={club.instagram}>Instagram</a><a href={club.x}>X</a></div>
   <a href="#home">ページ上部へ</a></div>
+  <MobileNav recruit />
 </footer>
 <aside className="dock" aria-label="体験入部へのショートカット"><a className="button" href="#trial">まずは体験してみる</a></aside>
   </div>;
