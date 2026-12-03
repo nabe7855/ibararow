@@ -8,6 +8,7 @@ type Member = {
   name: string;
   role: string;
   faculty: string;
+  staff?: boolean;
   interview?: readonly { question: string; answer: string }[];
 };
 
@@ -23,7 +24,7 @@ export const roster: Record<Grade, readonly Member[]> = {
   ],
   3: [
     { slug: "yoshikawa", name: "吉川笑里", role: "漕手", faculty: "農学部" },
-    { slug: "hara", name: "原詩波", role: "マネージャー・主務", faculty: "農学部" },
+    { slug: "hara", name: "原詩波", role: "マネージャー・主務", faculty: "農学部", staff: true },
   ],
   4: [
     { slug: "watanabe", name: "渡邊日菜", role: "漕手・主将", faculty: "教育学部" },

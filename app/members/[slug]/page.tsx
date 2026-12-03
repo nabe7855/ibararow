@@ -5,7 +5,10 @@ import { ClubShell } from "../../club-shell";
 import { members, rosterSource } from "../../../lib/members";
 import "../members.css";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ from?: string | string[] }>;
+};
 
 export function generateStaticParams() {
   return members.map(({ slug }) => ({ slug }));
@@ -18,11 +21,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: `${member.name}のインタビュー` };
 }
 
-export default async function InterviewPage({ params }: Props) {
+export default async function InterviewPage({ params, searchParams }: Props) {
   const { slug } = await params;
   const member = members.find(entry => entry.slug === slug);
   if (!member) notFound();
 
+  const fromStaff = (await searchParams).from === "staff" && member.staff;
   return (
     <ClubShell>
       <main id="content" className="members-page" tabIndex={-1}>
@@ -46,7 +50,9 @@ export default async function InterviewPage({ params }: Props) {
               <p className="interview-pending">インタビューは掲載準備中です。</p>
             )}
             <p className="members-source">学年と役割は{rosterSource.label}の公式サイト掲載時点の情報です。</p>
-            <Link className="text-link" href={`/members?grade=${member.grade}#roster`}>{member.grade}年生の一覧へ戻る</Link>
+            <Link className="text-link" href={`/members?grade=${fromStaff ? "staff" : member.grade}#roster`}>
+              {fromStaff ? "スタッフ" : `${member.grade}年生`}の一覧へ戻る
+            </Link>
           </div>
         </article>
       </main>

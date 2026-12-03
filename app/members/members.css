@@ -27,7 +27,7 @@
 .member-tabs {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin-bottom: .5rem;
   padding-bottom: .9rem;
   border: 1px solid #45606a;
@@ -36,7 +36,7 @@
 .member-course-marker {
   position: absolute;
   inset: auto auto .15rem 0;
-  inline-size: 25%;
+  inline-size: 20%;
   block-size: .6rem;
   display: grid;
   place-items: center;
@@ -246,3 +246,122 @@
   from { clip-path: inset(0); }
   to { clip-path: inset(100% 0 0); }
 }
+
+.member-dial-dock { display: none; }
+
+@media (max-width: 759px) {
+  .site-frame:has(> .member-dial-dock) {
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+  }
+  .members-index .members-hero {
+    min-height: clamp(4rem, 12dvh, 6.5rem);
+    padding-block: .75rem;
+  }
+  .members-index .members-hero .eyebrow { display: none; }
+  .members-index .members-hero h1 { font-size: clamp(2.1rem, 8vw, 3rem); }
+  .members-index .members-content { padding-block: .85rem 1.5rem; }
+  .members-index .member-panel { min-height: 0; }
+  .members-index .member-panel h2 { margin-bottom: .65rem; }
+  .member-tabs { display: none; }
+
+  .member-dial-dock {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding-inline: max(.45rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+    color: #fff;
+    background: linear-gradient(150deg, #102b36, #081923);
+    border-top: 1px solid #41616d;
+  }
+  .member-dial {
+    --dial-radius: 114px;
+    --dial-x: 29px;
+    --dial-y: 135px;
+    position: relative;
+    flex: 0 0 172px;
+    height: 160px;
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+  }
+  .member-dial[data-dragging] { cursor: grabbing; }
+  .member-dial-arc {
+    position: absolute;
+    left: var(--dial-x);
+    top: calc(var(--dial-y) - var(--dial-radius));
+    width: var(--dial-radius);
+    height: var(--dial-radius);
+    border: solid #87aeb7;
+    border-width: 1px 1px 0 0;
+    border-top-right-radius: 100%;
+    background: radial-gradient(circle at bottom left, #061820 32%, #173a46);
+  }
+  .member-dial-pivot {
+    position: absolute;
+    left: var(--dial-x);
+    top: var(--dial-y);
+    z-index: 2;
+  }
+  .member-dial-pivot::after {
+    content: "";
+    position: absolute;
+    inset: -8px auto auto -8px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #f0f5f6;
+    border: 3px solid #698591;
+  }
+  .member-dial-blade {
+    position: absolute;
+    left: var(--dial-x);
+    top: calc(var(--dial-y) - 8px);
+    width: 88px;
+    height: 16px;
+    transform: rotate(var(--dial-angle));
+    transform-origin: 0 50%;
+    background: var(--club-stripe);
+    clip-path: polygon(0 43%, 63% 43%, 72% 14%, 100% 0, 100% 100%, 72% 86%, 63% 57%, 0 57%);
+  }
+  .member-dial-choices button {
+    position: absolute;
+    left: var(--dial-x);
+    top: var(--dial-y);
+    z-index: 3;
+    transform: translate(-50%, -50%) rotate(var(--stop-angle)) translateX(var(--dial-radius)) rotate(calc(0deg - var(--stop-angle)));
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #97b5be;
+    border-radius: 50%;
+    color: #f4fcff;
+    background: #0e2834;
+    font: 800 .62rem/1 sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .member-dial-choices button[aria-selected="true"] {
+    background: #ac2335;
+    border-color: #fff;
+  }
+  .member-dial-choices .member-tab-number { font-size: 1.28rem; }
+  .member-dial-help { min-width: 0; }
+  .member-dial-help strong { font-size: 1.08rem; }
+  .member-dial-help p { margin-top: .25rem; color: #c1d3d9; font-size: .82rem; line-height: 1.45; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .member-dial-blade { transition: transform .34s cubic-bezier(.22, 1, .36, 1); }
+  .member-dial[data-dragging] .member-dial-blade { transition: none; }
+  [data-staff] .member-card::after { display: none; }
+  [data-staff] .member-card { animation: staff-rise .42s ease-out both; }
+  [data-staff] .member-card:focus-within { animation: none; }
+}
+@keyframes staff-rise {
+  from { opacity: .35; transform: translateY(.65rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ClubShell } from "../club-shell";
 import { grades, rosterSource } from "../../lib/members";
-import MemberRoster from "./roster";
+import MemberRoster, { MemberDial, MemberSelectionProvider } from "./roster";
 import "./members.css";
 
 export const metadata: Metadata = {
@@ -13,9 +13,10 @@ export default async function MembersPage({
   searchParams,
 }: { searchParams: Promise<{ grade?: string | string[] }> }) {
   const { grade } = await searchParams;
-  const initialGrade = grades.find(year => String(year) === grade);
+  const initialGrade = grade === "staff" ? "staff" : grades.find(year => String(year) === grade);
   return (
-    <ClubShell>
+    <MemberSelectionProvider key={initialGrade} initialGrade={initialGrade}>
+    <ClubShell mobileControl={<MemberDial />}>
       <main id="content" className="members-page members-index" tabIndex={-1}>
         <header className="members-hero">
           <div className="container">
@@ -24,7 +25,7 @@ export default async function MembersPage({
           </div>
         </header>
         <div id="roster" className="container members-content">
-          <MemberRoster key={initialGrade} initialGrade={initialGrade} />
+          <MemberRoster />
           <p className="members-source">
             学年と役割は{rosterSource.label}の公式サイト掲載時点の情報です。
             <a href={rosterSource.url}>掲載情報の出典</a>
@@ -32,5 +33,6 @@ export default async function MembersPage({
         </div>
       </main>
     </ClubShell>
+    </MemberSelectionProvider>
   );
 }
