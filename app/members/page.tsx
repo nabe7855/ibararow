@@ -16,7 +16,7 @@ export default async function MembersPage({
   const initialGrade = grade === "staff" ? "staff" : grades.find(year => String(year) === grade);
   return (
     <MemberSelectionProvider key={initialGrade} initialGrade={initialGrade}>
-    <ClubShell mobileControl={<MemberDial />} memberSection>
+    <ClubShell mobileControl={<MemberDial />}>
       <main id="content" className="members-page members-index" tabIndex={-1}>
         <header className="members-hero">
           <div className="container">

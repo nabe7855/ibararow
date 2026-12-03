@@ -528,7 +528,6 @@
   .member-rail button:focus-visible { outline-offset: -4px; }
   .member-rail button:not(:last-child) > span:last-child { display: none; }
   .member-picker .member-dial-dock:not([hidden]) { padding: 0; background: transparent; border: 0; }
-  .mobile-nav [aria-current] { color: var(--accent); box-shadow: inset 0 -2px 0 var(--club-red); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .member-rail::before { transition: transform .4s cubic-bezier(.22, 1, .36, 1); }

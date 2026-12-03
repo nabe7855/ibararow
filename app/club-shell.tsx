@@ -10,10 +10,9 @@ export function ClubHeader() {
     <Link href="/recruit" className="mobile-header-action">新歓サイト</Link>
   </header></>;
 }
-export function ClubShell({ children, mobileControl, memberSection = false }: {
+export function ClubShell({ children, mobileControl }: {
   children: ReactNode;
   mobileControl?: ReactNode;
-  memberSection?: boolean;
 }) {
   return (
     <div className="site-frame">
@@ -23,7 +22,7 @@ export function ClubShell({ children, mobileControl, memberSection = false }: {
         <footer className="club-footer"><div className="container"><strong>茨城大学漕艇部</strong><nav aria-label="SNSと連絡先"><a href={club.instagram}>Instagram</a><a href={club.x}>X</a><a href={club.email}>メール</a></nav></div></footer>
       </div>
       {mobileControl}
-      <MobileNav memberSection={memberSection} />
+      <MobileNav />
     </div>
   );
 }
