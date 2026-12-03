@@ -28,7 +28,7 @@ export default async function InterviewPage({ params, searchParams }: Props) {
 
   const fromStaff = (await searchParams).from === "staff" && member.staff;
   return (
-    <ClubShell>
+    <ClubShell memberSection>
       <main id="content" className="members-page" tabIndex={-1}>
         <article>
           <header className="members-hero interview-hero">

@@ -8,6 +8,7 @@ type Member = {
   name: string;
   role: string;
   faculty: string;
+  photo?: string;
   staff?: boolean;
   interview?: readonly { question: string; answer: string }[];
 };

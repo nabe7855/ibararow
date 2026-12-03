@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function MobileNav({ recruit = false }: { recruit?: boolean }) {
+export default function MobileNav({ recruit = false, memberSection = false }: { recruit?: boolean; memberSection?: boolean }) {
   return (
     <nav className="mobile-nav" aria-label="画面下のナビゲーション">
       {recruit ? (
@@ -12,7 +12,7 @@ export default function MobileNav({ recruit = false }: { recruit?: boolean }) {
       ) : (
         <>
           <Link href="/#about">部について</Link>
-          <Link href="/members">部員紹介</Link>
+          <Link href="/members" aria-current={memberSection ? "location" : undefined}>部員紹介</Link>
           <Link href="/blog">ブログ</Link>
           <Link href="/#alumni">OB・OG</Link>
         </>

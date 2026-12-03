@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { createContext, useContext, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { grades, members, roster, type Grade } from "../../lib/members";
 
@@ -71,6 +72,7 @@ function MemberChoices({ dial = false }: { dial?: boolean }) {
 
 export function MemberDial() {
   const { group, select } = useContext(Selection);
+  const [showDial, setShowDial] = useState(false);
   const pivot = useRef<HTMLSpanElement>(null);
   const pointer = useRef<number | null>(null);
   const [dragAngle, setDragAngle] = useState<number | null>(null);
@@ -103,7 +105,17 @@ export function MemberDial() {
   }
 
   return (
-    <div className="member-dial-dock">
+    <div className="member-picker">
+      <div className="member-picker-tools">
+        <button type="button" aria-expanded={showDial} aria-controls="rowing-dial" onClick={() => setShowDial(value => !value)}>
+          {showDial ? "横並びで選ぶ" : "オールで選ぶ"}
+        </button>
+      </div>
+      {!showDial && <div className="member-rail" role="tablist" aria-label="学年とスタッフ"
+        style={{ "--grade-position": groups.indexOf(group) } as CSSProperties}>
+        <MemberChoices />
+      </div>}
+    <div id="rowing-dial" className="member-dial-dock" hidden={!showDial}>
       <div
         className="member-dial"
         data-dragging={dragAngle !== null || undefined}
@@ -125,6 +137,7 @@ export function MemberDial() {
         <strong>{label(group)}</strong>
         <p>オールを動かすか、項目をタップ</p>
       </div>
+    </div>
     </div>
   );
 }
@@ -164,10 +177,16 @@ export default function MemberRoster() {
                     {listed.map(member => (
                       <li className="member-card" key={member.slug}>
                         <Link className="member-card-link" href={`/members/${member.slug}${group === "staff" ? "?from=staff" : ""}`}>
-                          <p className="member-role">{member.role}</p>
-                          <h3>{member.name}</h3>
-                          <p className="member-faculty">{member.faculty}</p>
-                          <span className="member-card-action">インタビュー</span>
+                          <span className="member-card-media">
+                            <Image src={member.photo || "/images/rowing-card.webp"} alt={member.photo ? `${member.name}の写真` : ""} fill sizes="(max-width: 760px) 42vw, 250px" />
+                            {!member.photo && <span className="member-card-caption">競技イメージ</span>}
+                          </span>
+                          <span className="member-card-details">
+                            <span className="member-role">{member.role}</span>
+                            <span className="member-name">{member.name}</span>
+                            <span className="member-faculty">{member.faculty}</span>
+                            <span className="member-card-action">インタビュー</span>
+                          </span>
                         </Link>
                       </li>
                     ))}
