@@ -16,7 +16,7 @@ export default async function MembersPage({
   const initialGrade = grades.find(year => String(year) === grade);
   return (
     <ClubShell>
-      <main id="content" className="members-page" tabIndex={-1}>
+      <main id="content" className="members-page members-index" tabIndex={-1}>
         <header className="members-hero">
           <div className="container">
             <p className="eyebrow">IBARAKI UNIVERSITY ROWING CLUB</p>

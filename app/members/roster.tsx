@@ -64,6 +64,7 @@ export default function MemberRoster({ initialGrade = firstListedGrade }: { init
             <span className="member-tab-number">{grade}</span><span>年生</span>
           </button>
         ))}
+        <span className="member-course-marker" aria-hidden="true"><span /></span>
       </div>
       {grades.map(grade => {
         const selected = activeGrade === grade;
@@ -80,6 +81,10 @@ export default function MemberRoster({ initialGrade = firstListedGrade }: { init
           >
             {selected && (
               <div className="member-panel-content" style={{ "--grade-direction": direction } as CSSProperties}>
+                <div className="member-stroke" aria-hidden="true">
+                  <span className="member-wake" />
+                  <span className="member-oar"><span /></span>
+                </div>
                 <span className="member-panel-number" aria-hidden="true">{grade}</span>
                 <h2>{grade}年生</h2>
                 {members.length > 0 ? (
