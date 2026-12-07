@@ -48,7 +48,11 @@ export default function RecruitPage() {
 </section>
 <section id="challenge" className="block challenge">
   <div className="wrap split" data-story-reveal=""><div><p className="tag">02 / CHALLENGE</p><h2>才能なんて、<br />あとから証明しろ。</h2></div>
-  <p className="copy">経験も、実績も、スタート地点も関係ない。<br />茨城大学ボート部は、強豪校に挑むチーム。<br />大学から始める競技で、日本一を目指す。<br />挑戦することに、遅すぎることはない。</p></div>
+  <p className="copy">
+    経験も、実績も、スタート地点も関係ない。<br />
+    私たちの目標は、<strong>全日本大学ローイング選手権大会（インカレ）で優勝し、大学日本一になること。</strong><br />
+    大学からボートを始める君も、この挑戦に加われる。
+  </p></div>
 </section>
 <section id="team" className="team" aria-labelledby="team-title">
   <figure className="teamPhoto" data-story-reveal="image"><img src="/images/team.jpg" alt="仲間と艇を運ぶ姿の生成イメージ" loading="lazy" /><figcaption className="credit">生成イメージ・仮素材</figcaption></figure>
