@@ -103,29 +103,38 @@
   background: repeating-linear-gradient(180deg, transparent 0 12px, #bceef02b 12px 13px, transparent 13px 19px);
   mask-image: linear-gradient(90deg, transparent 3%, #000 46%, transparent 98%);
 }
+.member-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(.75rem, 4vw, 2rem);
+  margin-bottom: 1.1rem;
+}
 .member-oar {
-  position: absolute;
-  z-index: 1;
-  right: 1.3rem;
-  top: 2.5rem;
-  inline-size: clamp(6.5rem, 28vw, 15rem);
-  block-size: 1.1rem;
-  transform: rotate(-15deg);
-  transform-origin: 12% 50%;
+  display: flex;
+  align-items: center;
+  flex: 0 1 46%;
+  max-inline-size: 17rem;
+  min-inline-size: 3.6rem;
+  block-size: clamp(.85rem, 4vw, 1.25rem);
+  pointer-events: none;
 }
-.member-oar::before {
-  content: "";
-  position: absolute;
-  inset: calc(50% - 1px) 29% auto 0;
+.member-oar-grip {
+  width: 12%;
+  height: 4px;
+  border-radius: 2px 0 0 2px;
+  background: #688994;
+}
+.member-oar-shaft {
+  flex: 1;
   height: 2px;
-  background: linear-gradient(90deg, #496975, #d0e8eb);
+  background: linear-gradient(90deg, #688994, #c1dae0);
 }
-.member-oar > span {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 38%;
+.member-oar-blade {
+  width: 30%;
+  height: 100%;
   background: var(--club-stripe);
-  clip-path: polygon(0 42%, 13% 42%, 32% 12%, 100% 0, 100% 100%, 32% 88%, 13% 58%, 0 58%);
+  clip-path: polygon(0 43%, 13% 43%, 34% 14%, 98% 1%, 100% 5%, 100% 95%, 98% 99%, 34% 86%, 13% 57%, 0 57%);
 }
 .member-panel-number {
   position: absolute;
@@ -136,7 +145,7 @@
   letter-spacing: -.09em;
   pointer-events: none;
 }
-.member-panel h2 { font-size: clamp(1.6rem, 5vw, 2.8rem); margin-bottom: 1.1rem; }
+.member-panel h2 { font-size: clamp(1.6rem, 5vw, 2.8rem); }
 .member-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -213,7 +222,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .member-course-marker { transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
   .member-tabs button { transition: background-color .2s ease, color .2s ease; }
-  .member-oar { animation: oar-stroke .66s cubic-bezier(.27, .6, .23, 1) both; }
+  .member-oar-blade { animation: oar-feather .55s cubic-bezier(.22, 1, .36, 1) both; }
   .member-wake { animation: wake-spread .76s cubic-bezier(.22, 1, .36, 1) .12s both; }
   .member-panel-number { animation: grade-enter .62s cubic-bezier(.22, 1, .36, 1) .08s both; }
   .member-card::after {
@@ -227,11 +236,9 @@
   .member-card:nth-child(2)::after { animation-delay: .27s; }
   .member-card:focus-within::after { display: none; }
 }
-@keyframes oar-stroke {
-  0% { transform: translateX(calc(var(--grade-direction, 1) * -1.2rem)) rotate(-37deg) scaleY(.28); }
-  22% { transform: rotate(-29deg) scaleY(1); }
-  69% { transform: translateX(calc(var(--grade-direction, 1) * 1.15rem)) rotate(4deg) scaleY(1); }
-  100% { transform: rotate(-15deg) scaleY(1); }
+@keyframes oar-feather {
+  from { transform: scaleY(.26); }
+  to { transform: scaleY(1); }
 }
 @keyframes wake-spread {
   from { transform: translateX(calc(var(--grade-direction, 1) * -18%)) skewY(-7deg) scaleY(.2); opacity: 0; }
@@ -247,12 +254,7 @@
   to { clip-path: inset(100% 0 0); }
 }
 
-.member-dial-dock { display: none; }
-
 @media (max-width: 759px) {
-  .site-frame:has(> .member-dial-dock) {
-    grid-template-rows: auto minmax(0, 1fr) auto auto;
-  }
   .members-index .members-hero {
     min-height: clamp(4rem, 12dvh, 6.5rem);
     padding-block: .75rem;
@@ -261,101 +263,12 @@
   .members-index .members-hero h1 { font-size: clamp(2.1rem, 8vw, 3rem); }
   .members-index .members-content { padding-block: .85rem 1.5rem; }
   .members-index .member-panel { min-height: 0; }
-  .members-index .member-panel h2 { margin-bottom: .65rem; }
+  .members-index .member-panel-heading { margin-bottom: .65rem; }
   .member-tabs { display: none; }
 
-  .member-dial-dock {
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: .65rem;
-    padding-inline: max(.45rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
-    color: #fff;
-    background: linear-gradient(150deg, #102b36, #081923);
-    border-top: 1px solid #41616d;
-  }
-  .member-dial {
-    --dial-radius: 114px;
-    --dial-x: 29px;
-    --dial-y: 135px;
-    position: relative;
-    flex: 0 0 172px;
-    height: 160px;
-    touch-action: none;
-    user-select: none;
-    cursor: grab;
-  }
-  .member-dial[data-dragging] { cursor: grabbing; }
-  .member-dial-arc {
-    position: absolute;
-    left: var(--dial-x);
-    top: calc(var(--dial-y) - var(--dial-radius));
-    width: var(--dial-radius);
-    height: var(--dial-radius);
-    border: solid #87aeb7;
-    border-width: 1px 1px 0 0;
-    border-top-right-radius: 100%;
-    background: radial-gradient(circle at bottom left, #061820 32%, #173a46);
-  }
-  .member-dial-pivot {
-    position: absolute;
-    left: var(--dial-x);
-    top: var(--dial-y);
-    z-index: 2;
-  }
-  .member-dial-pivot::after {
-    content: "";
-    position: absolute;
-    inset: -8px auto auto -8px;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: #f0f5f6;
-    border: 3px solid #698591;
-  }
-  .member-dial-blade {
-    position: absolute;
-    left: var(--dial-x);
-    top: calc(var(--dial-y) - 8px);
-    width: 88px;
-    height: 16px;
-    transform: rotate(var(--dial-angle));
-    transform-origin: 0 50%;
-    background: var(--club-stripe);
-    clip-path: polygon(0 43%, 63% 43%, 72% 14%, 100% 0, 100% 100%, 72% 86%, 63% 57%, 0 57%);
-  }
-  .member-dial-choices button {
-    position: absolute;
-    left: var(--dial-x);
-    top: var(--dial-y);
-    z-index: 3;
-    transform: translate(-50%, -50%) rotate(var(--stop-angle)) translateX(var(--dial-radius)) rotate(calc(0deg - var(--stop-angle)));
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 1px solid #97b5be;
-    border-radius: 50%;
-    color: #f4fcff;
-    background: #0e2834;
-    font: 800 .62rem/1 sans-serif;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .member-dial-choices button[aria-selected="true"] {
-    background: #ac2335;
-    border-color: #fff;
-  }
-  .member-dial-choices .member-tab-number { font-size: 1.28rem; }
-  .member-dial-help { min-width: 0; }
-  .member-dial-help strong { font-size: 1.08rem; }
-  .member-dial-help p { margin-top: .25rem; color: #c1d3d9; font-size: .82rem; line-height: 1.45; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .member-dial-blade { transition: transform .34s cubic-bezier(.22, 1, .36, 1); }
-  .member-dial[data-dragging] .member-dial-blade { transition: none; }
   [data-staff] .member-card::after { display: none; }
   [data-staff] .member-card { animation: staff-rise .42s ease-out both; }
   [data-staff] .member-card:focus-within { animation: none; }
@@ -380,10 +293,6 @@
 .members-index .member-panel {
   border: 0;
   background: radial-gradient(ellipse at 85% 28%, #112d3b, #071822 70%);
-}
-.members-index .member-oar {
-  inline-size: clamp(6.5rem, 43%, 22rem);
-  block-size: .8rem;
 }
 .member-card-link {
   display: grid;
@@ -452,7 +361,6 @@
 .member-name { font-size: clamp(1.2rem, 6vw, 2.45rem); font-weight: 900; line-height: 1.17; overflow-wrap: anywhere; }
 .members-index .members-source { border-inline-start: 2px solid #e93751; padding-inline-start: .6rem; }
 .member-picker { display: none; }
-.member-dial-dock[hidden] { display: none; }
 
 @media (max-width: 759px) {
   .site-frame:has(> .member-picker) { grid-template-rows: auto minmax(0, 1fr) auto auto; }
@@ -464,7 +372,7 @@
   .members-index .members-hero h1 { font-size: clamp(2.1rem, 10vw, 3rem); }
   .members-index .container { width: calc(100% - 2.1rem); }
   .members-index .member-panel-content { padding: .2rem 0 .25rem; }
-  .members-index .member-panel h2 { margin-bottom: .65rem; font-size: clamp(1.6rem, 7vw, 2.6rem); }
+  .members-index .member-panel h2 { font-size: clamp(1.6rem, 7vw, 2.6rem); }
   .members-index .member-panel h2::before {
     content: "";
     display: inline-block;
@@ -474,25 +382,13 @@
     background: repeating-linear-gradient(112deg, transparent 0 23%, #ec3851 24% 41%, transparent 42% 53%, #ec3851 54% 69%, transparent 70%);
   }
   .members-index .member-list { grid-template-columns: 1fr; }
-  .members-index .member-oar { right: .4rem; top: 1.35rem; }
   .members-index .member-wake { opacity: .55; }
   .member-picker {
     display: block;
     min-width: 0;
-    padding: .2rem max(1rem, env(safe-area-inset-right)) .65rem max(1rem, env(safe-area-inset-left));
+    padding: .65rem max(1rem, env(safe-area-inset-right)) .65rem max(1rem, env(safe-area-inset-left));
     border-top: 1px solid #41616d;
     background: linear-gradient(90deg, #071823e8, #0718238c), url("/images/water.jpg") center 78% / cover;
-  }
-  .member-picker-tools { display: flex; justify-content: flex-end; }
-  .member-picker-tools button {
-    padding: .35rem .25rem;
-    min-height: 35px;
-    color: #d9e9ee;
-    background: transparent;
-    border: 0;
-    font: 700 .75rem/1.2 sans-serif;
-    text-decoration: underline;
-    text-underline-offset: .22em;
   }
   .member-rail {
     position: relative;
@@ -527,7 +423,6 @@
   .member-rail button:last-child { border-inline-end: 0; }
   .member-rail button:focus-visible { outline-offset: -4px; }
   .member-rail button:not(:last-child) > span:last-child { display: none; }
-  .member-picker .member-dial-dock:not([hidden]) { padding: 0; background: transparent; border: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .member-rail::before { transition: transform .4s cubic-bezier(.22, 1, .36, 1); }

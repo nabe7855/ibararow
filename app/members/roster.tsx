@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { createContext, useContext, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { createContext, useContext, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { grades, members, roster, type Grade } from "../../lib/members";
 
 const groups = [...grades, "staff"] as const;
@@ -10,7 +10,6 @@ type Group = (typeof groups)[number];
 const firstListedGrade = grades.find(grade => roster[grade].length > 0) ?? grades[0];
 const staff = members.filter(member => member.staff);
 const label = (group: Group) => group === "staff" ? "スタッフ" : `${group}年生`;
-const angleAt = (index: number) => -90 + index * 22.5;
 
 const Selection = createContext<{
   group: Group;
@@ -32,7 +31,7 @@ export function MemberSelectionProvider({ initialGrade = firstListedGrade, child
   return <Selection.Provider value={{ group, direction, select }}>{children}</Selection.Provider>;
 }
 
-function MemberChoices({ dial = false }: { dial?: boolean }) {
+function MemberChoices() {
   const { group, select } = useContext(Selection);
 
   function onTabKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -63,81 +62,21 @@ function MemberChoices({ dial = false }: { dial?: boolean }) {
       tabIndex={group === choice ? 0 : -1}
       onClick={() => select(choice)}
       onKeyDown={event => onTabKey(event, index)}
-      style={dial ? { "--stop-angle": `${angleAt(index)}deg` } as CSSProperties : undefined}
     >
-      {choice === "staff" ? "スタッフ" : <><span className="member-tab-number">{choice}</span>{!dial && <span>年生</span>}</>}
+      {choice === "staff" ? "スタッフ" : <><span className="member-tab-number">{choice}</span><span>年生</span></>}
     </button>
   ));
 }
 
-export function MemberDial() {
-  const { group, select } = useContext(Selection);
-  const [showDial, setShowDial] = useState(false);
-  const pivot = useRef<HTMLSpanElement>(null);
-  const pointer = useRef<number | null>(null);
-  const [dragAngle, setDragAngle] = useState<number | null>(null);
-  const selectedAngle = angleAt(groups.indexOf(group));
-
-  function start(event: PointerEvent<HTMLDivElement>) {
-    if (!event.isPrimary || event.button !== 0 || (event.target as HTMLElement).closest("button")) return;
-    pointer.current = event.pointerId;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    setDragAngle(selectedAngle);
-  }
-
-  function move(event: PointerEvent<HTMLDivElement>) {
-    if (pointer.current !== event.pointerId || !pivot.current) return;
-    const { x, y } = pivot.current.getBoundingClientRect();
-    const dx = event.clientX - x;
-    const dy = event.clientY - y;
-    if (Math.hypot(dx, dy) < 18 || (dx < 0 && dy > 0)) return;
-    // Outside the arc, project onto its nearest end.
-    const angle = Math.atan2(Math.min(0, dy), Math.max(0, dx)) * 180 / Math.PI;
-    setDragAngle(angle);
-    const index = Math.round((90 + angle) / 22.5);
-    select(groups[index]);
-  }
-
-  function stop(event: PointerEvent<HTMLDivElement>) {
-    if (pointer.current !== event.pointerId) return;
-    pointer.current = null;
-    setDragAngle(null);
-  }
+export function MobileMemberTabs() {
+  const { group } = useContext(Selection);
 
   return (
     <div className="member-picker">
-      <div className="member-picker-tools">
-        <button type="button" aria-expanded={showDial} aria-controls="rowing-dial" onClick={() => setShowDial(value => !value)}>
-          {showDial ? "横並びで選ぶ" : "オールで選ぶ"}
-        </button>
-      </div>
-      {!showDial && <div className="member-rail" role="tablist" aria-label="学年とスタッフ"
+      <div className="member-rail" role="tablist" aria-label="学年とスタッフ"
         style={{ "--grade-position": groups.indexOf(group) } as CSSProperties}>
         <MemberChoices />
-      </div>}
-    <div id="rowing-dial" className="member-dial-dock" hidden={!showDial}>
-      <div
-        className="member-dial"
-        data-dragging={dragAngle !== null || undefined}
-        style={{ "--dial-angle": `${dragAngle ?? selectedAngle}deg` } as CSSProperties}
-        onPointerDown={start}
-        onPointerMove={move}
-        onPointerUp={stop}
-        onPointerCancel={stop}
-        onLostPointerCapture={stop}
-      >
-        <span className="member-dial-arc" aria-hidden="true" />
-        <span className="member-dial-pivot" ref={pivot} aria-hidden="true" />
-        <span className="member-dial-blade" aria-hidden="true" />
-        <div className="member-dial-choices" role="tablist" aria-label="学年とスタッフ">
-          <MemberChoices dial />
-        </div>
       </div>
-      <div className="member-dial-help">
-        <strong>{label(group)}</strong>
-        <p>オールを動かすか、項目をタップ</p>
-      </div>
-    </div>
     </div>
   );
 }
@@ -168,10 +107,16 @@ export default function MemberRoster() {
                 style={{ "--grade-direction": direction } as CSSProperties}>
                 <div className="member-stroke" aria-hidden="true">
                   <span className="member-wake" />
-                  <span className="member-oar"><span /></span>
                 </div>
                 <span className="member-panel-number" aria-hidden="true">{group === "staff" ? "S" : group}</span>
-                <h2>{label(group)}</h2>
+                <div className="member-panel-heading">
+                  <h2>{label(group)}</h2>
+                  <span className="member-oar" aria-hidden="true">
+                    <span className="member-oar-grip" />
+                    <span className="member-oar-shaft" />
+                    <span className="member-oar-blade" />
+                  </span>
+                </div>
                 {listed.length ? (
                   <ul className="member-list">
                     {listed.map(member => (
