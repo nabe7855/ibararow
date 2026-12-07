@@ -37,7 +37,7 @@ export default function RecruitPage() {
 <section id="home" className="hero cinematic-hero" aria-labelledby="hero-title">
   <img className="heroImage film-photo" src="/images/hero.jpg" alt="" fetchPriority="high" />
   <div className="heroInner film-content">
-    <HeroCopy />
+    <HeroCopy audience="recruit" />
     <div className="film-actions"><a className="button" href="#trial">まずは体験してみる</a></div>
   </div>
   <span className="credit">生成イメージ・仮素材</span>

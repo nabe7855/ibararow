@@ -14,7 +14,7 @@ export default async function Home() {
     <section className="club-hero cinematic-hero" aria-labelledby="hero-title">
       <Image className="film-photo" src="/images/hero.jpg" fill preload sizes="100vw" alt="" />
       <div className="container film-content">
-        <HeroCopy />
+        <HeroCopy audience="alumni" />
         <div className="actions film-actions"><Link className="action primary" href="/blog">活動ブログ</Link><a className="action secondary" href="#alumni">OB・OGの皆さまへ</a></div>
       </div>
       <small className="photo-note">生成イメージ</small>
