@@ -88,12 +88,12 @@ export default function RecruitPage() {
 <section id="trial" className="block trial" aria-labelledby="trial-title">
   <div className="wrap" data-story-reveal=""><p className="tag">08 / TRY ROWING</p><h2 id="trial-title">挑戦を、始めよう。</h2>
   <p>大学生活の最初の一歩を、水の上から。</p>
-  <div className="trialPanel">
-    <h3>体験入部・新歓イベント</h3>
+  <section className="trialPanel" id="schedule" aria-labelledby="schedule-title" tabIndex={-1}>
+    <h3 id="schedule-title">新歓スケジュール</h3>
     <p id="trial-status">{trialStatus}</p>
     {application && <a className="button" href={application}>体験入部に申し込む</a>}
     <a className="outline" href="#faq">よくある質問を見る</a>
-  </div></div>
+  </section></div>
 </section>
 <StoryMotion />
 </main>

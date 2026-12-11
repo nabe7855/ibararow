@@ -84,7 +84,7 @@
     text-decoration: none;
     white-space: nowrap;
   }
-  .mobile-nav a:not(:last-child)::after {
+  .mobile-nav a:not(:last-child, .mobile-nav-action)::after {
     content: "";
     position: absolute;
     inset: .35rem -.125rem .5rem auto;
@@ -112,6 +112,19 @@
     color: #fff;
   }
   .mobile-nav .mobile-nav-action[aria-current]::before { background: #fff; }
+  .mobile-nav .mobile-nav-schedule {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    min-height: 44px;
+    margin: .25rem 0 0;
+    padding: .35rem .5rem;
+    border-top: 1px solid #94b4c234;
+  }
+  .mobile-nav-schedule .mobile-nav-icon { width: 1.12rem; }
+  .mobile-nav .mobile-nav-schedule[aria-current]::before { inset-inline: 38%; }
   .recruit .dock { display: none; }
 
   .club-story > section { padding-block: 2.25rem; }

@@ -5,6 +5,8 @@ import { club } from "../lib/club";
 import { readPosts } from "../lib/posts";
 import StoryMotion from "./story-motion";
 import HeroCopy from "./hero-copy";
+import HeroTopics from "./hero-topics";
+import topicStyles from "./hero-topics.module.css";
 
 export const revalidate = 60;
 
@@ -13,9 +15,10 @@ export default async function Home() {
   return <ClubShell><main id="content" className="snap-story club-story" tabIndex={-1}>
     <section className="club-hero cinematic-hero" aria-labelledby="hero-title">
       <Image className="film-photo" src="/images/hero.jpg" fill preload sizes="100vw" alt="" />
-      <div className="container film-content">
+      <div className={`container film-content ${topicStyles.heroContent}`}>
         <HeroCopy audience="alumni" />
         <div className="actions film-actions"><Link className="action primary" href="/blog">活動ブログ</Link><a className="action secondary" href="#alumni">OB・OGの皆さまへ</a></div>
+        <HeroTopics posts={posts.map(({ slug, title, published_at }) => ({ slug, title, published_at }))} />
       </div>
       <small className="photo-note">生成イメージ</small>
     </section>

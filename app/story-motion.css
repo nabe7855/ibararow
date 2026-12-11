@@ -3,18 +3,53 @@
 .cinematic-hero :is(.photo-note, .credit) { z-index: 1; }
 .recruit .mark { background:var(--club-stripe); background-clip:text; -webkit-text-fill-color:transparent; }
 .cinematic-hero h1.film-headline {
-  font-size: clamp(1.65rem, 6.4vw, 6rem);
+  position: relative;
+  isolation: isolate;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  color: #fff9ed;
+  font-size: clamp(2.05rem, min(12.7vw, 15svh), 7.75rem);
   font-weight: 900;
-  line-height: 1.15;
-  letter-spacing: -.06em;
-  text-shadow: 0 2px 24px #0008;
+  line-height: .98;
+  letter-spacing: -.075em;
+  text-shadow: .035em .04em 0 #74162b, 0 .12em .32em #000a;
 }
 .film-line {
   display: block;
-  overflow: clip;
-  padding-block: .045em;
+  padding-block: .035em;
 }
-.film-line > span { display: block; }
+.film-line > span {
+  display: block;
+  transform-origin: 12% 58%;
+}
+.club-hero .film-line:last-child {
+  padding-inline-start: .11em;
+  font-size: clamp(3.35rem, min(25vw, 24svh), 13.25rem);
+  line-height: .9;
+}
+.film-line-lead {
+  margin-inline-end: .22em;
+  font-size: .39em;
+  vertical-align: .18em;
+}
+.recruit .film-line:first-child { font-size: .84em; }
+.recruit .film-line:nth-child(2) { padding-inline-start: .13em; }
+.recruit .film-line:last-child {
+  padding-inline-start: .28em;
+  font-size: 1.21em;
+}
+.film-headline::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 11% 2%;
+  inset-inline-end: 0;
+  inline-size: clamp(1.1rem, 3.5vw, 3.25rem);
+  background: var(--club-stripe);
+  opacity: .23;
+  transform: skewX(-19deg);
+  pointer-events: none;
+}
 .film-questions {
   display: grid;
   gap: .22rem;
@@ -40,34 +75,63 @@
 .cinematic-hero .film-actions { margin-top: 1.15rem; }
 .story-progress { display: none; }
 
-@media (max-width: 480px) {
-  .cinematic-hero h1.film-headline { font-size: clamp(1.5rem, 7.9vw, 2.25rem); }
+@media (max-width: 759px) and (max-height: 720px) {
+  .club-story > .club-hero.cinematic-hero,
+  .recruit .snap-story > .hero.cinematic-hero { padding-block: 1.25rem 2.25rem; }
+  .cinematic-hero .film-signature { margin-block-start: .65rem; }
+  .cinematic-hero .film-actions { margin-block-start: .75rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cinematic-hero { --photo-cue: 1.7s; }
+  .cinematic-hero {
+    --photo-cue: 1.02s;
+    --hero-interface-cue: 1.46s;
+  }
   .cinematic-hero .film-content {
-    animation: film-settle .96s cubic-bezier(.22, 1, .36, 1) var(--photo-cue) both;
+    animation: film-settle .54s cubic-bezier(.22, 1, .36, 1) var(--photo-cue) both;
   }
   .cinematic-hero .film-photo {
-    animation: film-photo-in 1.13s cubic-bezier(.22, 1, .36, 1) var(--photo-cue) both;
+    animation: film-photo-in .92s cubic-bezier(.22, 1, .36, 1) var(--photo-cue) both;
   }
   .film-line > span {
-    animation: film-line-in .72s cubic-bezier(.22, 1, .36, 1) .08s both;
+    --entry-x: -62vw;
+    --entry-y: .54em;
+    --entry-rotation: -16deg;
+    --overshoot: .1em;
+    animation: film-line-in .69s cubic-bezier(.17, .69, .25, 1) var(--line-cue, .04s) both;
   }
-  .film-line + .film-line > span { animation-delay: .2s; }
+  .film-line:nth-child(2) > span {
+    --entry-x: 64vw;
+    --entry-y: -.37em;
+    --entry-rotation: 15deg;
+    --overshoot: -.13em;
+    --line-cue: .14s;
+  }
+  .film-line:nth-child(3) > span {
+    --entry-x: -55vw;
+    --entry-y: .68em;
+    --entry-rotation: -11deg;
+    --line-cue: .23s;
+  }
+  .film-headline::before {
+    animation: film-stripe .88s cubic-bezier(.13, .66, .19, 1) .11s both;
+  }
   .cinematic-hero :is(.film-questions p, .film-signature, .film-actions, .photo-note, .credit) {
-    animation: film-detail-in .52s cubic-bezier(.22, 1, .36, 1) var(--detail-cue, .53s) both;
+    animation: film-detail-in .39s cubic-bezier(.22, 1, .36, 1) var(--detail-cue, .69s) both;
   }
-  .film-questions p:nth-child(2) { --detail-cue: .69s; }
-  .film-questions p:nth-child(3) { --detail-cue: .85s; }
-  .film-signature { --detail-cue: 1.04s; }
-  .cinematic-hero :is(.film-actions, .photo-note, .credit) { --detail-cue: 1.95s; }
+  .film-questions p:nth-child(2) { --detail-cue: .81s; }
+  .film-questions p:nth-child(3) { --detail-cue: .93s; }
+  .film-signature { --detail-cue: 1.11s; }
+  .cinematic-hero :is(.film-actions, .photo-note, .credit) { --detail-cue: var(--hero-interface-cue); }
 
   .cinematic-hero:focus-within :is(.film-content, .film-photo, .film-line > span, .film-questions p, .film-signature, .film-actions, .photo-note, .credit) {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
+  }
+  .cinematic-hero:focus-within .film-headline::before {
+    opacity: .23 !important;
+    transform: skewX(-19deg) !important;
   }
 
   .story-arrived { animation: story-enter .76s cubic-bezier(.16, 1, .3, 1) both; }
@@ -91,16 +155,27 @@
 }
 
 @keyframes film-line-in {
-  from { transform: translateY(108%); }
-  to { transform: translateY(0); }
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--entry-x), var(--entry-y), 0) rotate(var(--entry-rotation)) skewX(-14deg) scale(1.67, 1.17);
+  }
+  17% { opacity: 1; }
+  58% { transform: translateX(var(--overshoot)) skewX(3deg) scale(1.027, .95); }
+  77% { transform: translateY(-.028em) skewX(-1deg) scale(.996, 1.017); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes film-stripe {
+  0% { opacity: 0; transform: translateX(58vw) skewX(-30deg) scaleX(5); }
+  43% { opacity: .74; transform: translateX(-.45rem) skewX(-22deg) scaleX(1.5); }
+  100% { opacity: .23; transform: skewX(-19deg); }
 }
 @keyframes film-settle {
-  from { transform: translateY(clamp(.75rem, 3.5svh, 2rem)); }
+  from { transform: translateY(clamp(.4rem, 1.8svh, 1.1rem)); }
   to { transform: translateY(0); }
 }
 @keyframes film-photo-in {
-  from { clip-path: inset(100% 0 0); transform: scale(1.035); }
-  to { clip-path: inset(0); transform: scale(1); }
+  from { clip-path: polygon(0 118%, 100% 100%, 100% 100%, 0 100%); transform: scale(1.12); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: scale(1); }
 }
 @keyframes film-detail-in {
   from { opacity: 0; transform: translateY(.45rem); }
